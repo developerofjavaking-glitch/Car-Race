@@ -91,6 +91,7 @@ export function App() {
         onChangeVolume={actions.setVolume}
         onSelectCar={actions.setCar}
         onSelectColor={actions.setColor}
+        onBuyColor={actions.buyColor}
         onToggleVibration={actions.toggleVibration}
         onResetProgress={actions.resetProgress}
         onClaimDaily={actions.claimDailyReward}
@@ -131,8 +132,11 @@ export function App() {
         open={garageOpen}
         selectedCar={save.car}
         selectedColor={save.color}
+        unlockedColors={save.unlockedColors}
+        coins={save.coins}
         onSelectCar={actions.setCar}
         onSelectColor={actions.setColor}
+        onBuyColor={actions.buyColor}
         onClose={() => {
           actions.playClick();
           setGarageOpen(false);

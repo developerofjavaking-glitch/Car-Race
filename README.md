@@ -24,7 +24,7 @@
 - **Progression, Daily Rewards & Missions** — Earn racer **XP** to level up (`100 × level^1.3`), claim a **7-day streak Daily Reward** (`50` up to `400` Star Coins), complete **3 Daily Missions** in the Missions modal, and track top personal scores on the local **Top Runs** leaderboard.
 - **Full-Viewport Multi-Biome Map** — Drive seamlessly across four evolving 4-lane highway environments every `500 m` with procedural asphalt grain, steel guardrails, racing rumble curbs, and roadside scenery.
 - **Balanced Cockpit HUD** — Safe-area-aware corner layout keeps the 4-lane highway clear while showing your **Score Card**, live **Speed Bar & km/h gauge**, **Biome & Level Progress**, **Weather Indicator**, active **Power-Up chips**, and **Sound Bar** (mute toggle + real-time volume slider).
-- **8 Selectable Player Cars & 22 Traffic Vehicles** — Includes the original `Apex Hypercar` plus 7 custom vector SVG player machines (`Apex GT-R`, `Valkyrie LMP`, `Viper Muscle V8`, `Volt Cyber-X`, `Apex Formula X`, `Solstice GT-S`, `Kuro Drift Spec`), 7 Garage paint finishes (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`), chamfered hitboxes, and lane-safe spawning across all 8 classic traffic cars plus 14 redesigned & new highway obstacles.
+- **8 Selectable Player Cars & 22 Traffic Vehicles** — Includes the original `Apex Hypercar` plus 7 custom vector SVG player machines (`Apex GT-R`, `Valkyrie LMP`, `Viper Muscle V8`, `Volt Cyber-X`, `Apex Formula X`, `Solstice GT-S`, `Kuro Drift Spec`), 17 paint finishes (7 free classic wraps + 10 unlockable `1K` premium metallic wraps in the Shop), chamfered hitboxes, and lane-safe spawning across all 8 classic traffic cars plus 14 redesigned & new highway obstacles.
 - **Dynamic Weather & Day/Night Cycle** — Lobby road lighting adapts to your local time of day, while in-race transitions blend clear daylight, night driving with volumetric headlight beams and streetlamps, and rainstorms with wet asphalt reflections.
 - **5 Power-Ups & Star Coins** — Collect <img src="public/star-coin.gif" width="18" height="18" alt="Star Coin" align="absmiddle" /> Star Coins (`+5` pts, `+10` with Double) and activate Shield, Magnet, Nitro, Double Points, and Slow-Mo pickups.
 - **10 Animated Achievements & 3 Difficulties** — Custom transparent animated GIF award badges, audio preferences, haptics toggle, and persistent progress stored locally in `localStorage` across `Easy`, `Normal`, and `Hard` modes.
@@ -91,7 +91,7 @@
 
 ### Player Garage Fleet (8 Selectable Vehicles)
 
-All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`), Nitro exhaust flames, lobby showcase animations, and persistent selection in `localStorage`.
+All player vehicles support 17 paint finishes — 7 free classic wraps (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`) plus 10 unlockable `1,000`-coin premium metallic wraps (`Gold Rush`, `Emerald`, `Cyan Ice`, `Royal Blue`, `Plasma Pink`, `Obsidian`, `Pearl White`, `Bronze`, `Acid Mint`, `Ruby Fire`) — along with Nitro exhaust flames, lobby showcase animations, and persistent unlocks in `localStorage`.
 
 | Sprite | Name | Class & Design |
 | :---: | :--- | :--- |
@@ -179,7 +179,7 @@ All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, 
 │       ├── AwardsModal.tsx     # Animated GIF achievement gallery
 │       ├── GameHud.tsx         # Safe-area cockpit HUD, steering controls & toast notifications
 │       ├── GameOverModal.tsx   # Run summary with animated New Best & Star Coin displays
-│       ├── GarageModal.tsx     # Player car & 7-color paint selector
+│       ├── GarageModal.tsx     # Player car & 17-color paint selector
 │       ├── LoadingScreen.tsx   # Asset preloader screen
 │       ├── MainMenu.tsx        # Full-screen living lobby hub
 │       ├── PauseOverlay.tsx    # Pause menu dialog

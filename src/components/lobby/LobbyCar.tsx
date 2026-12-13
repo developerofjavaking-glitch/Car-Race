@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { PAINT_COLORS, PLAYER_CARS } from '../../data/gameConfig';
+import { PAINT_COLORS, PLAYER_CARS, getPaintFilter } from '../../data/gameConfig';
 
 interface LobbyCarProps {
   carIndex: number;
@@ -23,11 +23,7 @@ export const LobbyCar: React.FC<LobbyCarProps> = ({
 }) => {
   const car = PLAYER_CARS[carIndex] || PLAYER_CARS[0];
   const paint = PAINT_COLORS[colorIndex] || PAINT_COLORS[0];
-  const filterCss = paint.gray
-    ? 'grayscale(1) brightness(1.22) contrast(1.06)'
-    : paint.hue
-      ? `hue-rotate(${paint.hue}deg)`
-      : '';
+  const filterCss = getPaintFilter(paint);
 
   const dragStartX = useRef<number | null>(null);
   const prevCarRef = useRef(carIndex);

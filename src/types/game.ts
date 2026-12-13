@@ -12,6 +12,10 @@ export interface PaintColor {
   name: string;
   hue: number;
   gray?: boolean;
+  saturate?: number;
+  brightness?: number;
+  contrast?: number;
+  price?: number;
   css: string;
 }
 
@@ -100,6 +104,7 @@ export interface SaveData {
   diff: Difficulty;
   car: number;
   color: number;
+  unlockedColors: string[];
   muted: boolean;
   volume: number;
   vibration: boolean;

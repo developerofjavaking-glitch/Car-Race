@@ -43,6 +43,7 @@ interface MainMenuProps {
   onChangeVolume: (pct: number) => void;
   onSelectCar?: (idx: number) => void;
   onSelectColor?: (idx: number) => void;
+  onBuyColor?: (idx: number) => boolean;
   onToggleVibration?: () => void;
   onResetProgress?: () => void;
   onClaimDaily?: () => number;
@@ -66,6 +67,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
   onChangeVolume,
   onSelectCar,
   onSelectColor,
+  onBuyColor,
   onToggleVibration,
   onResetProgress,
   onClaimDaily,
@@ -556,6 +558,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
         coins={save.coins}
         selectedCar={save.car}
         selectedColor={save.color}
+        unlockedColors={save.unlockedColors}
         onSelectCar={idx => {
           onFeedback?.();
           onSelectCar?.(idx);
@@ -564,6 +567,7 @@ export const MainMenu: React.FC<MainMenuProps> = ({
           onFeedback?.();
           onSelectColor?.(idx);
         }}
+        onBuyColor={onBuyColor}
         onClose={() => {
           onFeedback?.();
           setShopOpen(false);

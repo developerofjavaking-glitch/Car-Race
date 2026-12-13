@@ -1,11 +1,13 @@
-import React from 'react';
-import { Check, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, Lock, X } from 'lucide-react';
 import {
   IMG_FILES,
   OBSTACLE_SPECS,
   PAINT_COLORS,
   PLAYER_CARS,
   POWER_UPS,
+  getPaintFilter,
+  isPaintUnlocked,
 } from '../data/gameConfig';
 import type { PowerUpKind } from '../types/game';
 
@@ -13,8 +15,11 @@ interface GarageModalProps {
   open: boolean;
   selectedCar: number;
   selectedColor: number;
+  unlockedColors?: string[];
+  coins?: number;
   onSelectCar: (idx: number) => void;
   onSelectColor: (idx: number) => void;
+  onBuyColor?: (idx: number) => boolean;
   onClose: () => void;
 }
 
@@ -22,19 +27,28 @@ export const GarageModal: React.FC<GarageModalProps> = ({
   open,
   selectedCar,
   selectedColor,
+  unlockedColors = [],
+  coins = 0,
   onSelectCar,
   onSelectColor,
+  onBuyColor,
   onClose,
 }) => {
+  const [previewColorIdx, setPreviewColorIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    setPreviewColorIdx(null);
+  }, [open, selectedColor]);
+
   if (!open) return null;
 
   const activeCar = PLAYER_CARS[selectedCar] || PLAYER_CARS[0];
-  const paint = PAINT_COLORS[selectedColor] || PAINT_COLORS[0];
-  const filterCss = paint.gray
-    ? 'grayscale(1) brightness(1.22) contrast(1.06)'
-    : paint.hue
-      ? `hue-rotate(${paint.hue}deg)`
-      : '';
+  const displayColorIdx = previewColorIdx ?? selectedColor;
+  const paint = PAINT_COLORS[displayColorIdx] || PAINT_COLORS[0];
+  const filterCss = getPaintFilter(paint);
+  const displayUnlocked = isPaintUnlocked(paint, unlockedColors);
+  const displayPrice = paint.price ?? 0;
+  const canAfford = coins >= displayPrice;
 
   return (
     <div
@@ -56,14 +70,20 @@ export const GarageModal: React.FC<GarageModalProps> = ({
           >
             GARAGE
           </h3>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close garage"
-            className="w-11 h-11 rounded-xl bg-white/10 hover:bg-rose-500/80 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-amber-400/35 text-xs font-extrabold text-amber-300 tabular-nums">
+              <img src={IMG_FILES.coin} alt="" draggable={false} className="w-4 h-4 object-contain" />
+              {coins.toLocaleString()}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close garage"
+              className="w-11 h-11 rounded-xl bg-white/10 hover:bg-rose-500/80 flex items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-amber-400"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         <div className="text-[11px] font-bold tracking-[0.14em] text-slate-400 mt-2 mb-2">
@@ -104,36 +124,87 @@ export const GarageModal: React.FC<GarageModalProps> = ({
           })}
         </div>
 
-        <div className="text-[11px] font-bold tracking-[0.14em] text-slate-400 mt-2 mb-2">
-          PAINT FINISH — {paint.name.toUpperCase()}
+        <div className="flex items-center justify-between gap-2 mt-2 mb-2">
+          <div className="text-[11px] font-bold tracking-[0.14em] text-slate-400">
+            PAINT FINISH — {paint.name.toUpperCase()}
+          </div>
+          {!displayUnlocked && (
+            <span className="text-[11px] font-bold text-amber-300">
+              {displayPrice.toLocaleString()} Coins in Shop
+            </span>
+          )}
         </div>
 
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-[radial-gradient(circle_at_30%_50%,#1f2c4d,#0c1220)] border border-white/10">
-          <img
-            src={activeCar.src}
-            alt={activeCar.name}
-            className="h-36 w-auto transition-[filter] duration-200"
-            style={{
-              filter: `${filterCss ? `${filterCss} ` : ''}drop-shadow(0 12px 10px rgba(0,0,0,.65))`,
-            }}
-          />
-          <div className="flex flex-wrap gap-2.5 flex-1">
+        <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl bg-[radial-gradient(circle_at_30%_50%,#1f2c4d,#0c1220)] border border-white/10">
+          <div className="flex flex-col items-center gap-2 shrink-0">
+            <img
+              src={activeCar.src}
+              alt={activeCar.name}
+              className="h-36 w-auto transition-[filter] duration-200"
+              style={{
+                filter: `${filterCss ? `${filterCss} ` : ''}drop-shadow(0 12px 10px rgba(0,0,0,.65))`,
+              }}
+            />
+            {!displayUnlocked && (
+              <button
+                type="button"
+                disabled={!canAfford || !onBuyColor}
+                onClick={() => {
+                  if (onBuyColor?.(displayColorIdx)) {
+                    setPreviewColorIdx(null);
+                  }
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-extrabold transition-all focus-visible:outline-2 focus-visible:outline-amber-400 ${
+                  canAfford && onBuyColor
+                    ? 'bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 hover:brightness-105 active:scale-95'
+                    : 'bg-white/10 text-slate-400 border border-white/10 cursor-not-allowed'
+                }`}
+              >
+                <img src={IMG_FILES.coin} alt="" draggable={false} className="w-3.5 h-3.5 object-contain" />
+                {canAfford && onBuyColor
+                  ? `Unlock (${displayPrice.toLocaleString()})`
+                  : `Need ${displayPrice.toLocaleString()}`}
+              </button>
+            )}
+          </div>
+          <div className="flex flex-wrap gap-2.5 flex-1 justify-center sm:justify-start">
             {PAINT_COLORS.map((c, idx) => {
-              const active = idx === selectedColor;
+              const unlocked = isPaintUnlocked(c, unlockedColors);
+              const active = idx === selectedColor && previewColorIdx === null;
+              const previewing = idx === previewColorIdx;
+              const lightSwatch = c.css.toLowerCase() === '#f8fafc';
+
               return (
                 <button
                   key={c.name}
                   type="button"
-                  title={c.name}
-                  aria-label={`${c.name} paint`}
-                  onClick={() => onSelectColor(idx)}
+                  title={unlocked ? c.name : `${c.name} (${c.price ?? 1000} coins)`}
+                  aria-label={`${c.name} paint${unlocked ? '' : ', locked, 1000 coins'}`}
+                  onClick={() => {
+                    if (unlocked) {
+                      setPreviewColorIdx(null);
+                      onSelectColor(idx);
+                    } else {
+                      setPreviewColorIdx(idx);
+                    }
+                  }}
                   style={{ backgroundColor: c.css }}
-                  className={`w-10 h-10 rounded-full border-2 transition-transform ${
+                  className={`relative w-10 h-10 rounded-full border-2 flex items-center justify-center transition-transform focus-visible:outline-2 focus-visible:outline-amber-400 ${
                     active
                       ? 'border-white scale-110 shadow-[0_0_14px_rgba(255,255,255,0.75)]'
-                      : 'border-white/35 hover:scale-105'
+                      : previewing
+                        ? 'border-cyan-300 scale-110 shadow-[0_0_14px_rgba(34,211,238,0.65)]'
+                        : 'border-white/35 hover:scale-105'
                   }`}
-                />
+                >
+                  {!unlocked && (
+                    <Lock
+                      className={`w-3.5 h-3.5 stroke-[2.5] ${
+                        lightSwatch ? 'text-slate-900' : 'text-white drop-shadow'
+                      }`}
+                    />
+                  )}
+                </button>
               );
             })}
           </div>

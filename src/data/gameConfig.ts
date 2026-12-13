@@ -160,14 +160,122 @@ export const DIFFICULTY_CONFIG: Record<Difficulty, DifficultySpec> = {
 };
 
 export const PAINT_COLORS: PaintColor[] = [
+  // 7 Free Classic Wraps
   { name: 'Sunburst', hue: 0, css: '#ff9f1c' },
   { name: 'Crimson', hue: -32, css: '#ff3b3b' },
   { name: 'Lime', hue: 85, css: '#7dff3b' },
   { name: 'Ocean', hue: 185, css: '#2b8cff' },
   { name: 'Violet', hue: 245, css: '#9b5cff' },
   { name: 'Magenta', hue: 292, css: '#ff4fd8' },
-  { name: 'Stealth', hue: 0, gray: true, css: '#cbd5e1' },
+  { name: 'Stealth', hue: 0, gray: true, brightness: 1.22, contrast: 1.06, css: '#cbd5e1' },
+
+  // 10 Unlockable Premium Wraps (1,000 coins each)
+  {
+    name: 'Gold Rush',
+    hue: 12,
+    saturate: 1.45,
+    brightness: 1.16,
+    contrast: 1.08,
+    price: 1000,
+    css: '#fbbf24',
+  },
+  {
+    name: 'Emerald',
+    hue: 125,
+    saturate: 1.15,
+    brightness: 0.96,
+    contrast: 1.08,
+    price: 1000,
+    css: '#10b981',
+  },
+  {
+    name: 'Cyan Ice',
+    hue: 158,
+    saturate: 1.35,
+    brightness: 1.12,
+    contrast: 1.05,
+    price: 1000,
+    css: '#22d3ee',
+  },
+  {
+    name: 'Royal Blue',
+    hue: 205,
+    saturate: 1.35,
+    brightness: 0.98,
+    contrast: 1.1,
+    price: 1000,
+    css: '#3b82f6',
+  },
+  {
+    name: 'Plasma Pink',
+    hue: 315,
+    saturate: 1.4,
+    brightness: 1.04,
+    contrast: 1.08,
+    price: 1000,
+    css: '#f43f5e',
+  },
+  {
+    name: 'Obsidian',
+    hue: 0,
+    gray: true,
+    brightness: 0.62,
+    contrast: 1.38,
+    price: 1000,
+    css: '#334155',
+  },
+  {
+    name: 'Pearl White',
+    hue: 0,
+    gray: true,
+    brightness: 1.52,
+    contrast: 1.1,
+    price: 1000,
+    css: '#f8fafc',
+  },
+  {
+    name: 'Bronze',
+    hue: -8,
+    saturate: 0.72,
+    brightness: 0.82,
+    contrast: 1.18,
+    price: 1000,
+    css: '#b45309',
+  },
+  {
+    name: 'Acid Mint',
+    hue: 105,
+    saturate: 1.5,
+    brightness: 1.15,
+    contrast: 1.06,
+    price: 1000,
+    css: '#4ade80',
+  },
+  {
+    name: 'Ruby Fire',
+    hue: -42,
+    saturate: 1.55,
+    brightness: 0.94,
+    contrast: 1.18,
+    price: 1000,
+    css: '#dc2626',
+  },
 ];
+
+export function isPaintUnlocked(paint: PaintColor, unlockedColors: string[] = []): boolean {
+  return !paint.price || paint.price <= 0 || unlockedColors.includes(paint.name);
+}
+
+export function getPaintFilter(paint?: PaintColor): string {
+  if (!paint) return '';
+  const parts: string[] = [];
+  if (paint.gray) parts.push('grayscale(1)');
+  else if (paint.hue) parts.push(`hue-rotate(${paint.hue}deg)`);
+  if (paint.saturate && paint.saturate !== 1) parts.push(`saturate(${paint.saturate})`);
+  if (paint.brightness && paint.brightness !== 1) parts.push(`brightness(${paint.brightness})`);
+  if (paint.contrast && paint.contrast !== 1) parts.push(`contrast(${paint.contrast})`);
+  return parts.join(' ');
+}
 
 export const POWER_UPS: Record<PowerUpKind, PowerUpSpec> = {
   shield: { icon: IMG_FILES.puShield, color: '#4fd8ff', name: 'Shield', desc: 'Absorbs one collision', dur: 0 },

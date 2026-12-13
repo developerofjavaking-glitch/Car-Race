@@ -15,7 +15,9 @@ import {
   STEER_LIMIT,
   generateDailyMissions,
   getLocalDateKey,
+  getPaintFilter,
   getPreviousDateKey,
+  isPaintUnlocked,
   xpForNextLevel,
 } from '../data/gameConfig';
 import { AudioManager } from './audioEngine';
@@ -69,6 +71,7 @@ function loadSaveData(): SaveData {
     diff: 'normal',
     car: 0,
     color: 0,
+    unlockedColors: [],
     muted: false,
     volume: 0.75,
     vibration: true,
@@ -97,7 +100,19 @@ function loadSaveData(): SaveData {
   if (typeof base.volume !== 'number' || Number.isNaN(base.volume)) base.volume = 0.75;
   base.volume = clamp(base.volume, 0, 1);
   if (typeof base.car !== 'number' || base.car < 0 || base.car >= PLAYER_CARS.length) base.car = 0;
-  if (typeof base.color !== 'number' || base.color < 0 || base.color >= PAINT_COLORS.length) base.color = 0;
+  if (!Array.isArray(base.unlockedColors)) {
+    base.unlockedColors = [];
+  } else {
+    base.unlockedColors = base.unlockedColors.filter((c): c is string => typeof c === 'string');
+  }
+  if (
+    typeof base.color !== 'number' ||
+    base.color < 0 ||
+    base.color >= PAINT_COLORS.length ||
+    !isPaintUnlocked(PAINT_COLORS[base.color], base.unlockedColors)
+  ) {
+    base.color = 0;
+  }
   if (!DIFFICULTY_CONFIG[base.diff]) base.diff = 'normal';
   if (typeof base.vibration !== 'boolean') base.vibration = true;
   if (typeof base.xp !== 'number' || base.xp < 0) base.xp = 0;
@@ -262,6 +277,7 @@ export function useRaceEngine(refs: RaceEngineRefs) {
     const s = initialSave.current;
     setSaveState({
       ...s,
+      unlockedColors: s.unlockedColors.slice(),
       daily: { ...s.daily },
       missions: s.missions.map(m => ({ ...m })),
       topRuns: s.topRuns.slice(),
@@ -405,11 +421,7 @@ export function useRaceEngine(refs: RaceEngineRefs) {
 
   const applyPaintFilter = useCallback(() => {
     const c = PAINT_COLORS[initialSave.current.color] || PAINT_COLORS[0];
-    playerStateRef.current.paint = c.gray
-      ? 'grayscale(1) brightness(1.22) contrast(1.06)'
-      : c.hue
-        ? `hue-rotate(${c.hue}deg)`
-        : '';
+    playerStateRef.current.paint = getPaintFilter(c);
   }, []);
 
   const clearWorld = useCallback(() => {
@@ -612,10 +624,42 @@ export function useRaceEngine(refs: RaceEngineRefs) {
 
   const setColor = useCallback(
     (idx: number) => {
-      initialSave.current.color = clamp(idx, 0, PAINT_COLORS.length - 1);
+      const safeIdx = clamp(idx, 0, PAINT_COLORS.length - 1);
+      const paint = PAINT_COLORS[safeIdx];
+      if (!paint || !isPaintUnlocked(paint, initialSave.current.unlockedColors)) return;
+      initialSave.current.color = safeIdx;
       persistSave();
       applyPaintFilter();
       audioRef.current.sfx('click');
+    },
+    [applyPaintFilter, persistSave]
+  );
+
+  const buyColor = useCallback(
+    (idx: number): boolean => {
+      const safeIdx = clamp(idx, 0, PAINT_COLORS.length - 1);
+      const s = initialSave.current;
+      const paint = PAINT_COLORS[safeIdx];
+      if (!paint) return false;
+      if (isPaintUnlocked(paint, s.unlockedColors)) {
+        s.color = safeIdx;
+        applyPaintFilter();
+        persistSave();
+        audioRef.current.sfx('click');
+        return true;
+      }
+      const price = paint.price ?? 0;
+      if (s.coins < price) {
+        audioRef.current.sfx('click');
+        return false;
+      }
+      s.coins -= price;
+      s.unlockedColors = [...s.unlockedColors, paint.name];
+      s.color = safeIdx;
+      applyPaintFilter();
+      persistSave();
+      audioRef.current.sfx('power');
+      return true;
     },
     [applyPaintFilter, persistSave]
   );
@@ -717,6 +761,7 @@ export function useRaceEngine(refs: RaceEngineRefs) {
       diff: 'normal' as Difficulty,
       car: 0,
       color: 0,
+      unlockedColors: [],
       muted: keepMuted,
       volume: keepVol,
       vibration: keepVib,
@@ -1817,6 +1862,7 @@ export function useRaceEngine(refs: RaceEngineRefs) {
       setDifficulty,
       setCar,
       setColor,
+      buyColor,
       setSteerLeft,
       setSteerRight,
       playClick,
