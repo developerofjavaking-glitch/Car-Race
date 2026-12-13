@@ -17,6 +17,9 @@ export const IMG_FILES = {
   player3: '/vehicles/player-lmp-proto.svg',
   player4: '/vehicles/player-muscle-v8.svg',
   player5: '/vehicles/player-volt-ev.svg',
+  player6: '/vehicles/player-f1-apex.svg',
+  player7: '/vehicles/player-gullwing.svg',
+  player8: '/vehicles/player-drift-rx.svg',
   ob1: '/obstacle1.png',
   ob2: '/obstacle2.png',
   ob3: '/obstacle3.png',
@@ -101,6 +104,27 @@ export const PLAYER_CARS: PlayerCarSpec[] = [
     name: 'Volt Cyber-X',
     tagline: 'Electric laser-blade wedge',
     wScale: 0.135,
+  },
+  {
+    key: 'player6',
+    src: IMG_FILES.player6,
+    name: 'Apex Formula X',
+    tagline: 'Open-wheel grand prix racer',
+    wScale: 0.142,
+  },
+  {
+    key: 'player7',
+    src: IMG_FILES.player7,
+    name: 'Solstice GT-S',
+    tagline: 'Mid-engine track barchetta',
+    wScale: 0.136,
+  },
+  {
+    key: 'player8',
+    src: IMG_FILES.player8,
+    name: 'Kuro Drift Spec',
+    tagline: 'Widebody twin-rotor tuner',
+    wScale: 0.138,
   },
 ];
 

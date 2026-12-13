@@ -4,7 +4,7 @@
 
 <br />
 
-<h3>High-speed top-down arcade highway racer with a full-screen interactive lobby, 5 selectable player supercars, 22 traffic vehicles &amp; road hazards, four dynamic biomes, live cockpit HUD, weather cycles, daily missions, and customizable garage finishes.</h3>
+<h3>High-speed top-down arcade highway racer with a full-screen interactive lobby, 8 selectable player supercars, 22 traffic vehicles &amp; road hazards, four dynamic biomes, live cockpit HUD, weather cycles, daily missions, and customizable garage finishes.</h3>
 
 </div>
 
@@ -24,7 +24,7 @@
 - **Progression, Daily Rewards & Missions** — Earn racer **XP** to level up (`100 × level^1.3`), claim a **7-day streak Daily Reward** (`50` up to `400` Star Coins), complete **3 Daily Missions** in the Missions modal, and track top personal scores on the local **Top Runs** leaderboard.
 - **Full-Viewport Multi-Biome Map** — Drive seamlessly across four evolving 4-lane highway environments every `500 m` with procedural asphalt grain, steel guardrails, racing rumble curbs, and roadside scenery.
 - **Balanced Cockpit HUD** — Safe-area-aware corner layout keeps the 4-lane highway clear while showing your **Score Card**, live **Speed Bar & km/h gauge**, **Biome & Level Progress**, **Weather Indicator**, active **Power-Up chips**, and **Sound Bar** (mute toggle + real-time volume slider).
-- **5 Selectable Player Cars & 22 Traffic Vehicles** — Includes the original `Apex Hypercar` plus 4 custom vector SVG player machines (`Apex GT-R`, `Valkyrie LMP`, `Viper Muscle V8`, `Volt Cyber-X`), 7 Garage paint finishes (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`), chamfered hitboxes, and lane-safe spawning across all 8 classic traffic cars plus 14 redesigned & new highway obstacles.
+- **8 Selectable Player Cars & 22 Traffic Vehicles** — Includes the original `Apex Hypercar` plus 7 custom vector SVG player machines (`Apex GT-R`, `Valkyrie LMP`, `Viper Muscle V8`, `Volt Cyber-X`, `Apex Formula X`, `Solstice GT-S`, `Kuro Drift Spec`), 7 Garage paint finishes (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`), chamfered hitboxes, and lane-safe spawning across all 8 classic traffic cars plus 14 redesigned & new highway obstacles.
 - **Dynamic Weather & Day/Night Cycle** — Lobby road lighting adapts to your local time of day, while in-race transitions blend clear daylight, night driving with volumetric headlight beams and streetlamps, and rainstorms with wet asphalt reflections.
 - **5 Power-Ups & Star Coins** — Collect <img src="public/star-coin.gif" width="18" height="18" alt="Star Coin" align="absmiddle" /> Star Coins (`+5` pts, `+10` with Double) and activate Shield, Magnet, Nitro, Double Points, and Slow-Mo pickups.
 - **10 Animated Achievements & 3 Difficulties** — Custom transparent animated GIF award badges, audio preferences, haptics toggle, and persistent progress stored locally in `localStorage` across `Easy`, `Normal`, and `Hard` modes.
@@ -89,7 +89,7 @@
 
 ## Fleet & Assets
 
-### Player Garage Fleet (5 Selectable Vehicles)
+### Player Garage Fleet (8 Selectable Vehicles)
 
 All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, `Lime`, `Ocean`, `Violet`, `Magenta`, `Stealth`), Nitro exhaust flames, lobby showcase animations, and persistent selection in `localStorage`.
 
@@ -100,6 +100,9 @@ All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, 
 | <img src="public/vehicles/player-lmp-proto.svg" width="44" alt="Valkyrie LMP" /> | **Valkyrie LMP** | Aero endurance prototype with closed fenders, shark-fin stabilizer, and full-width rear wing |
 | <img src="public/vehicles/player-muscle-v8.svg" width="44" alt="Viper Muscle V8" /> | **Viper Muscle V8** | Supercharged street dragster with chrome blower scoop, dual racing stripes, and rear louvers |
 | <img src="public/vehicles/player-volt-ev.svg" width="44" alt="Volt Cyber-X" /> | **Volt Cyber-X** | Electric laser-blade wedge with full-width lightbars, panoramic glass, and split active aero |
+| <img src="public/vehicles/player-f1-apex.svg" width="44" alt="Apex Formula X" /> | **Apex Formula X** | Open-wheel grand prix racer with exposed carbon wishbones, halo cockpit, and DRS wing |
+| <img src="public/vehicles/player-gullwing.svg" width="44" alt="Solstice GT-S" /> | **Solstice GT-S** | Mid-engine open-top track barchetta with twin roll hoops and exposed V10 spine |
+| <img src="public/vehicles/player-drift-rx.svg" width="44" alt="Kuro Drift Spec" /> | **Kuro Drift Spec** | Widebody twin-rotor JDM street tuner with vented carbon hood and chassis-mounted GT wing |
 
 ### Highway Traffic Fleet (22 Obstacles) & Collectibles
 
@@ -156,7 +159,7 @@ All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, 
 │   ├── player_car.png          # Original signature player hypercar sprite
 │   ├── obstacle1..8.png        # 8 original highway traffic vehicle sprites
 │   ├── vehicles/
-│   │   ├── player-*.svg        # 4 additional selectable player vehicle SVGs
+│   │   ├── player-*.svg        # 7 additional selectable player vehicle SVGs
 │   │   └── ob-*.svg            # 14 redesigned & new highway traffic obstacle SVGs
 │   ├── powerups/               # Animated GIF icons for Shield, Magnet, Nitro, Double & Slow-Mo
 │   ├── awards/                 # 11 custom transparent animated GIF achievement & New Best badges
@@ -167,7 +170,7 @@ All player vehicles support all 7 Garage paint finishes (`Sunburst`, `Crimson`, 
 │   ├── App.tsx                 # Root game stage & modal composition
 │   ├── index.css               # Tailwind CSS v4 & motorsport animations
 │   ├── types/game.ts           # TypeScript interfaces for save data, HUD, entities & missions
-│   ├── data/gameConfig.ts      # Biomes, 5 player cars, 22 obstacles, power-ups, tips, daily rewards & missions
+│   ├── data/gameConfig.ts      # Biomes, 8 player cars, 22 obstacles, power-ups, tips, daily rewards & missions
 │   ├── engine/
 │   │   ├── audioEngine.ts      # Web Audio SFX, lobby/engine crossfade & dynamic engine pitch mixer
 │   │   ├── roadRenderer.ts     # Canvas 2D multi-biome map & particle renderer

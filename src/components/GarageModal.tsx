@@ -70,7 +70,7 @@ export const GarageModal: React.FC<GarageModalProps> = ({
           SELECT VEHICLE — {activeCar.name.toUpperCase()}
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
           {PLAYER_CARS.map((car, idx) => {
             const active = idx === selectedCar;
             return (
